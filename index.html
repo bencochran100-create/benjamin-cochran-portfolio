@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Benjamin Cochran - Private Pilot and Aviation Portfolio">
+<title>Benjamin Cochran | Aviation Portfolio</title>
+
+<style>
+:root {
+  --navy: #10243a;
+  --blue: #245b83;
+  --sky: #eaf2f8;
+  --ink: #17212b;
+  --muted: #637181;
+  --line: #dce4eb;
+  --gold: #c69a45;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #f7f9fb;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(16,36,58,.97);
+  color: white;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 65px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: .08em;
+  font-size: .9rem;
+}
+
+.navlinks {
+  display: flex;
+  gap: 25px;
+  font-size: .88rem;
+  color: #d9e4ee;
+}
+
+.navlinks a:hover { color: white; }
+
+.hero {
+  background: linear-gradient(125deg,#10243a,#1c4668 68%,#28668b);
+  color: white;
+  padding: 85px 8%;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero-content { flex: 1; }
+
+.profile-photo-container {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid rgba(255,255,255,.9);
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  flex-shrink: 0;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);
+}
+
+.eyebrow {
+  color: #b9d5e8;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem,6vw,5rem);
+  line-height: 1.05;
+  margin: 17px 0;
+  letter-spacing: -.045em;
+}
+
+.hero p {
+  max-width: 640px;
+  color: #e0eaf2;
+  font-size: 1.08rem;
+  margin: 0 0 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 19px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: .9rem;
+  border: 1px solid rgba(255,255,255,.55);
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: white;
+  color: var(--navy);
+  border-color: white;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.wrap {
+  max-width: 1050px;
+  margin: auto;
+  padding: 72px 26px;
+}
+
+.section-label {
+  color: var(--blue);
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin: 7px 0 28px;
+  color: var(--navy);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.35fr .8fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.intro p { color: #485766; }
+
+.quickfacts {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 23px;
+}
+
+.fact {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fact:last-child { border: 0; }
+
+.fact strong {
+  display: block;
+  color: var(--navy);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.fact span { color: var(--muted); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 23px;
+  min-height: 170px;
+}
+
+.card .icon { font-size: 1.5rem; color: var(--blue); }
+
+.card h3 {
+  margin: 10px 0 5px;
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.card p { color: var(--muted); font-size: .92rem; margin: 0; }
+
+.timeline {
+  border-left: 2px solid #c9d8e4;
+  margin-left: 7px;
+  padding-left: 25px;
+}
+
+.item { position: relative; margin-bottom: 27px; }
+
+.item:before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 7px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--sky);
+}
+
+.item h3 { margin: 0; color: var(--navy); font-size: 1.08rem; }
+
+.meta {
+  font-size: .83rem;
+  color: var(--blue);
+  font-weight: 700;
+  margin: 3px 0 7px;
+}
+
+.item p { margin: 0; color: var(--muted); }
+
+.skills { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.tag {
+  background: var(--sky);
+  color: #234c6a;
+  border: 1px solid #d5e3ed;
+  padding: 8px 13px;
+  border-radius: 4px;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.callout {
+  background: var(--navy);
+  color: white;
+  border-radius: 10px;
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.callout h2 { margin: 0 0 5px; font-size: 1.5rem; }
+
+.callout p { margin: 0; color: #cbd9e5; }
+
+.footer {
+  background: #0b1b2b;
+  color: #b6c4d0;
+  padding: 25px 8%;
+  text-align: center;
+  font-size: .82rem;
+}
+
+.footer strong { color: white; }
+
+.gold { color: var(--gold); }
+
+@media(max-width:760px) {
+  .nav { padding: 0 5%; }
+  .navlinks { gap: 12px; font-size: .76rem; }
+  .hero { padding: 60px 7%; }
+  .hero-inner {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  .profile-photo-container {
+    width: 165px;
+    height: 165px;
+  }
+  .intro { grid-template-columns: 1fr; gap: 25px; }
+  .cards { grid-template-columns: 1fr; }
+  .wrap { padding: 55px 22px; }
+  .callout { align-items: flex-start; flex-direction: column; }
+}
+
+@media(max-width:460px) {
+  .navlinks a:nth-child(2) { display: none; }
+}
+
+@media print {
+  .nav, .actions, .footer { display: none; }
+  .hero {
+    padding: 45px;
+    background: var(--navy) !important;
+  }
+  .wrap { padding: 30px 0; }
+  .card, .quickfacts { break-inside: avoid; }
+  body { background: white; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top">
+    BENJAMIN COCHRAN <span class="gold">/</span> PORTFOLIO
+  </a>
+
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+
+    <div class="hero-content">
+      <div class="eyebrow">
+        Aviation • Leadership • Continuous Learning
+      </div>
+
+      <h1>BENJAMIN<br>COCHRAN</h1>
+
+      <p>Private Pilot | Aspiring Professional Pilot</p>
+
+      <p>
+        Student at Marshfield High School with interests in aviation, media production, and technology. Outside of school, I enjoy flying, filming Marshfield sporting events and town meetings, and working on various projects.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#about">Explore my portfolio</a>
+        <button class="btn" onclick="window.print()">
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="profile-photo-container">
+      <img
+        src="images/profile.jpg"
+        alt="Benjamin Cochran - Private Pilot"
+        class="profile-photo"
+      >
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<section class="wrap" id="about">
+  <div class="section-label">Introduction</div>
+  <h2 class="section-title">About me</h2>
+
+  <div class="intro">
+
+    <div>
+      <p>
+        My name is Benjamin Cochran, and I am a student at
+        Marshfield High School with a strong interest in aviation.
+        My interest in flying has grown into a long-term career
+        goal, and I am working toward becoming a professional
+        airline pilot.
+      </p>
+
+      <p>
+        Earning my Private Pilot Certificate has been one of the
+        most important accomplishments in my aviation journey.
+        Through flight training, I have developed an appreciation
+        for the preparation, responsibility, and decision-making
+        involved in operating an aircraft. I enjoy learning about
+        aviation, challenging myself, and continuing to improve
+        my knowledge and abilities as a pilot.
+      </p>
+
+      <p>
+        Outside of flying, I am focused on my education and
+        preparing for the next stage of my academic and
+        professional career. My long-term goal is to become a
+        Certified Flight Instructor, gain additional experience,
+        and eventually pursue a career flying for a commercial
+        airline.
+      </p>
+    </div>
+
+    <aside class="quickfacts">
+
+      <div class="fact">
+        <strong>Certification</strong>
+        <span>Private Pilot Certificate (PPL)</span>
+      </div>
+
+      <div class="fact">
+        <strong>Career goal</strong>
+        <span>Flight Instructor → Airline Pilot</span>
+      </div>
+
+      <div class="fact">
+        <strong>Academic interest</strong>
+        <span>Aviation Science / Flight</span>
+      </div>
+
+      <div class="fact">
+        <strong>Based in</strong>
+        <span>Marshfield, Massachusetts</span>
+      </div>
+
+    </aside>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:15px">
+
+  <div class="section-label">Highlights</div>
+  <h2 class="section-title">Milestones & achievements</h2>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="icon">✈</div>
+      <h3>Private Pilot Certificate</h3>
+      <p>
+        Earned a PPL and developed foundational skills in aircraft
+        operation, aeronautical decision-making, and flight planning.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="icon">⌖</div>
+      <h3>Aviation Education</h3>
+      <p>
+        Planning to continue formal aviation studies with a focus
+        on flight training and professional development.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="icon">◆</div>
+      <h3>Academic Scholarships</h3>
+      <p>
+        Awarded the Crimson Scholarship from Bridgewater State
+        University, along with scholarship offers from
+        Embry-Riddle Aeronautical University and the
+        University of Oklahoma.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap" id="experience">
+
+  <div class="section-label">Background</div>
+  <h2 class="section-title">Education & aviation experience</h2>
+
+  <div class="timeline">
+
+    <div class="item">
+      <h3>High School Student</h3>
+      <div class="meta">
+        Marshfield High School · Massachusetts
+      </div>
+      <p>
+        Building an academic foundation while pursuing aviation
+        training and preparing for college-level aviation studies.
+      </p>
+    </div>
+
+    <div class="item">
+      <h3>Private Pilot</h3>
+      <div class="meta">FAA Private Pilot Certificate</div>
+      <p>
+        Completed private pilot training. Experience includes
+        flight preparation, navigation, aircraft performance,
+        weather evaluation, and safe aeronautical decision-making.
+      </p>
+    </div>
+
+    <div class="item">
+      <h3>Media Production</h3>
+      <div class="meta">
+        Marshfield Community Media · Marshfield, Massachusetts
+      </div>
+      <p>
+        Film and help provide coverage of local sports and community events, including Marshfield athletic competitions, town meetings, and the Division III Boys Football Super Bowl. This experience has helped me develop skills in camera operation, live-event coverage, communication, and working as part of a production team. Covering both sporting events and town meetings has also given me experience adapting to different environments and capturing important moments for the local community.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap" id="skills">
+
+  <div class="section-label">What I bring</div>
+  <h2 class="section-title">Skills & interests</h2>
+
+  <div class="skills">
+    <span class="tag">Flight planning</span>
+    <span class="tag">Aeronautical decision-making</span>
+    <span class="tag">Weather interpretation</span>
+    <span class="tag">Aircraft performance</span>
+    <span class="tag">Navigation</span>
+    <span class="tag">Weight & balance</span>
+    <span class="tag">Communication</span>
+    <span class="tag">Preparation & organization</span>
+    <span class="tag">Problem-solving</span>
+    <span class="tag">Continuous learning</span>
+    <span class="tag">Camera Operation</span>
+    <span class="tag">Equipment Setup & Troubleshooting</span>
+    <span class="tag">Sports Broadcasting</span>
+  </div>
+
+</section>
+
+<section class="wrap" id="contact" style="padding-top:10px">
+
+  <div class="callout">
+    <div>
+      <h2>Let's connect.</h2>
+      <p>
+        For opportunities, questions, or professional connections,
+        feel free to reach out.
+      </p>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="mailto:ben_cochran@outlook.com">
+        Email me
+      </a>
+
+      <a class="btn primary"
+         href="https://www.linkedin.com/in/benjamin-cochran-49670a3ab/"
+         target="_blank"
+         rel="noopener noreferrer">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  © 2026 <strong>BENJAMIN COCHRAN</strong>
+  · Personal aviation portfolio
+</footer>
+
+</body>
+</html>
